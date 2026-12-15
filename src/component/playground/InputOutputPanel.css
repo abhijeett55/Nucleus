@@ -1,0 +1,105 @@
+/* InputOutputPanel.css */
+.io-panel-container {
+  background-color: var(--bg-main);
+  border-top: 1px solid var(--border-color);
+  color: var(--text-primary);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.io-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 40px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.io-tabs-group { display: flex; gap: 4px; height: 100%; }
+
+.io-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0 12px;
+  height: 100%;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.io-tab-btn:hover { color: var(--text-primary); }
+.io-tab-btn.active { color: var(--text-primary); background-color: var(--bg-main); border-bottom-color: var(--icon-blue); }
+
+.icon-blue { color: var(--icon-blue); }
+.icon-purple { color: var(--icon-purple); }
+.icon-green { color: var(--icon-green); }
+
+.io-tab-dot { width: 6px; height: 6px; background-color: var(--icon-blue); border-radius: 50%; }
+
+.io-content-pane { flex: 1; overflow: auto; padding: 16px; }
+.io-terminal-view { font-family: 'Fira Code', monospace; font-size: 13px; }
+
+.io-pre-box {
+  background-color: var(--pre-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 12px;
+  margin: 0 0 16px 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--text-primary);
+}
+
+.io-block-title { display: block; font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 6px; }
+.io-block-title.title-error { color: var(--icon-red); }
+.io-pre-stderr, .io-pre-compile { border-color: var(--icon-red); color: var(--icon-red); }
+
+.io-stdin-view { display: flex; flex-direction: column; height: 100%; }
+.io-stdin-header { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+.io-stdin-hint { font-style: italic; }
+.io-stdin-textarea {
+  flex: 1; width: 100%; background-color: var(--bg-main); border: 1px solid var(--border-color);
+  border-radius: 6px; padding: 12px; color: var(--text-primary); font-family: 'Fira Code', monospace;
+  font-size: 13px; resize: none; outline: none;
+}
+
+.io-empty-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  height: 100%; color: var(--text-secondary); font-size: 13px;
+}
+.io-empty-icon { opacity: 0.4; margin-bottom: 8px; }
+.io-kbd { padding: 2px 6px; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 4px; color: var(--text-primary); }
+
+/* Metrics & Badges */
+.io-metrics-container { display: flex; align-items: center; gap: 12px; }
+.io-stat-info { display: flex; gap: 10px; font-size: 12px; color: var(--text-secondary); }
+.io-stat-item { display: flex; align-items: center; gap: 4px; }
+
+.io-status-badge {
+  display: flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 4px;
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+}
+
+.badge-accepted { background-color: rgba(46, 160, 67, 0.15); color: var(--icon-green); }
+.badge-wrong-answer, .badge-compilation-error, .badge-runtime-error { background-color: rgba(248, 81, 73, 0.15); color: var(--icon-red); }
+.badge-tle { background-color: rgba(210, 153, 34, 0.15); color: #d29922; }
+
+.io-action-btn { background: transparent; border: none; color: var(--text-secondary); cursor: pointer; padding: 4px; border-radius: 4px; }
+.io-action-btn:hover { background-color: var(--bg-tertiary); color: var(--text-primary); }
+
+/* Spinner */
+.io-loading-state { display: flex; align-items: center; gap: 12px; color: var(--text-secondary); }
+.io-spinner {
+  width: 16px; height: 16px; border: 2px solid var(--border-color);
+  border-top-color: var(--icon-blue); border-radius: 50%; animation: io-spin 1s linear infinite;
+}
+@keyframes io-spin { to { transform: rotate(360deg); } }

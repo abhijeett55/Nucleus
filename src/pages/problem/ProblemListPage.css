@@ -1,0 +1,209 @@
+/* ProblemListPage.css */
+
+/* 👇 Main Layout */
+.problem-list-container {
+  display: flex;
+  height: calc(100vh - 56px);
+  background-color: #0d1117; /* Hardcoded dark background */
+  color: #ffffff; /* Force white text */
+  overflow: hidden;
+}
+
+/* 👇 Left Sidebar (Topics) */
+.problem-sidebar {
+  width: 260px;
+  min-width: 260px;
+  border-right: 1px solid #30363d;
+  padding: 24px 16px;
+  background-color: #161b22; /* Slightly lighter sidebar */
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.problem-sidebar h3 {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8b949e; /* Light gray for headers */
+  margin-bottom: 12px;
+  padding-left: 12px;
+}
+
+.topic-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  color: #c9d1d9; /* Off-white for buttons */
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.topic-btn:hover {
+  background-color: #21262d;
+  color: #ffffff;
+}
+
+.topic-btn.active {
+  background-color: #21262d;
+  color: #58a6ff; /* Blue active state */
+  font-weight: 600;
+}
+
+/* 👇 Main Content Area (Right Side) */
+.problem-content {
+  flex: 1;
+  padding: 32px 48px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header (Title & Count) */
+.problem-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.problem-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff; /* Force white title */
+}
+
+.problem-header span {
+  color: #c9d1d9;
+  font-size: 14px;
+  font-weight: 500;
+  background: #21262d;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* 👇 The Table */
+.problem-table {
+  width: 100%;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #0d1117;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Row Layout */
+.problem-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 120px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #30363d;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.problem-row:last-child {
+  border-bottom: none;
+}
+
+.problem-row:hover {
+  background-color: #161b22;
+}
+
+/* Table Header Row */
+.problem-row-header {
+  background-color: #161b22;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8b949e;
+  cursor: default;
+  border-bottom: 1px solid #30363d;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.problem-row-header:hover {
+  background-color: #161b22;
+}
+
+/* 👇 Individual Columns */
+.status-icon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 8px;
+}
+
+.problem-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #ffffff; /* Force white text for problem titles */
+  transition: color 0.15s ease;
+}
+
+.problem-row:hover .problem-title {
+  color: #58a6ff; /* Blue on hover */
+}
+
+/* Difficulty Colors */
+.difficulty {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  padding-right: 8px;
+}
+
+/* Specific Difficulty Classes */
+.difficulty.easy { color: #00b8a3; }
+.difficulty.medium { color: #ffc01e; }
+.difficulty.hard { color: #ff375f; }
+
+/* 👇 Utility States */
+.loading-state, 
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px;
+  color: #c9d1d9;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* 👇 Custom Scrollbars */
+.problem-content::-webkit-scrollbar,
+.problem-sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.problem-content::-webkit-scrollbar-track,
+.problem-sidebar::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+.problem-content::-webkit-scrollbar-thumb,
+.problem-sidebar::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+
+.problem-content::-webkit-scrollbar-thumb:hover,
+.problem-sidebar::-webkit-scrollbar-thumb:hover {
+  background: #8b949e;
+}

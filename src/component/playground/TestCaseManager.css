@@ -1,0 +1,196 @@
+/* TestCaseManager.css */
+.testcase-manager-container {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.testcase-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.testcase-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.testcase-tab-btn.active {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  border-color: var(--icon-blue);
+  box-shadow: 0 0 0 1px var(--icon-blue);
+}
+
+.testcase-delete-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  padding: 2px;
+  border-radius: 4px;
+  margin-left: 4px;
+}
+
+.testcase-delete-icon:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--icon-red);
+}
+
+.testcase-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 1px dashed var(--border-color);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.testcase-add-btn:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.testcase-summary-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.summary-accepted { background-color: rgba(46, 160, 67, 0.15); color: var(--icon-green); }
+.summary-failed { background-color: rgba(248, 81, 73, 0.15); color: var(--icon-red); }
+
+.testcase-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.testcase-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.testcase-field-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.testcase-textarea {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 10px;
+  color: var(--text-primary);
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  resize: vertical;
+  outline: none;
+}
+
+.testcase-textarea:focus {
+  border-color: var(--icon-blue);
+}
+
+.testcase-result-card {
+  grid-column: 1 / -1;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 8px;
+}
+
+.testcase-result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.testcase-result-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.testcase-result-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.testcase-result-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.pill-pass { background-color: var(--icon-green); color: white; }
+.pill-fail { background-color: var(--icon-red); color: white; }
+
+.testcase-result-metrics {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.testcase-metric-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.testcase-output-pre {
+  background-color: var(--pre-bg);
+  padding: 8px;
+  border-radius: 4px;
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+.testcase-error-box {
+  margin-top: 8px;
+  padding: 8px;
+  background-color: rgba(248, 81, 73, 0.1);
+  border-left: 3px solid var(--icon-red);
+  color: var(--icon-red);
+  font-size: 12px;
+  font-family: 'Fira Code', monospace;
+}
+
+/* Utility classes used in JSX */
+.icon-green { color: var(--icon-green); }
+.icon-red { color: var(--icon-red); }
+.icon-muted { color: var(--text-secondary); }
+.text-muted-italic { color: var(--text-secondary); font-style: italic; }

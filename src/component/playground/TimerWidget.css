@@ -1,0 +1,229 @@
+.timer-widget-wrapper {
+  position: relative;
+  display: inline-block;
+  user-select: none;
+}
+
+/* Trigger Button */
+.timer-trigger-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  font-size: 12px;
+  font-family: 'Fira Code', monospace;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.timer-trigger-btn:hover {
+  background-color: var(--bg-tertiary);
+}
+
+.timer-icon-idle {
+  color: var(--text-secondary);
+}
+
+.timer-icon-running {
+  color: var(--icon-green);
+  animation: timer-pulse 1.5s infinite;
+}
+
+@keyframes timer-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.1); }
+}
+
+.timer-display-text {
+  font-weight: 600;
+}
+
+/* Popover Modal */
+.timer-popover-card {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 240px;
+  padding: 16px;
+  border-radius: 10px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Tabs (Stopwatch / Timer) */
+.timer-tabs {
+  display: flex;
+  width: 100%;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 3px;
+  margin-bottom: 16px;
+}
+
+.timer-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.timer-tab:hover {
+  color: var(--text-primary);
+}
+
+.timer-tab.active {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Large Digits */
+.timer-digits-large {
+  font-size: 32px;
+  font-family: 'Fira Code', monospace;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.timer-digits-large.time-up {
+  color: var(--icon-red) !important;
+  animation: timer-pulse 1s infinite;
+}
+
+/* Set Timer Inputs Row */
+.timer-set-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.timer-input {
+  width: 55px;
+  height: 32px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: 'Fira Code', monospace;
+  text-align: center;
+  padding: 0;
+  border-radius: 6px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* Remove number input arrows */
+.timer-input::-webkit-outer-spin-button,
+.timer-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.timer-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.timer-input:focus {
+  border-color: var(--icon-blue);
+}
+
+.btn-timer-set {
+  height: 32px;
+  background-color: var(--icon-blue);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-timer-set:hover {
+  background-color: #388bfd;
+}
+
+/* Bottom Actions Row */
+.timer-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.btn-timer-toggle {
+  flex: 1;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-timer-start {
+  background-color: #238636;
+}
+
+.btn-timer-start:hover {
+  background-color: #2ea043;
+}
+
+.btn-timer-pause {
+  background-color: #d29922;
+}
+
+.btn-timer-pause:hover {
+  background-color: #bb8009;
+}
+
+.btn-timer-reset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-timer-reset:hover {
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}

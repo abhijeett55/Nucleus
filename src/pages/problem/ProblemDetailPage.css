@@ -1,0 +1,250 @@
+/* ProblemDetailPage.css */
+
+.problem-detail-container {
+  display: flex;
+  height: calc(100vh - 56px);
+  background-color: #0d1117; /* Hardcoded dark background */
+  color: #c9d1d9; /* Force light text */
+  overflow: hidden;
+}
+
+/* 👇 LEFT PANE (Description) */
+.problem-desc-pane {
+  width: 45%;
+  padding: 32px;
+  overflow-y: auto;
+  border-right: 1px solid #30363d;
+  background-color: #0d1117;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: #8b949e;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  padding: 0;
+  transition: color 0.2s;
+}
+.back-btn:hover { 
+  color: #ffffff; 
+}
+
+.problem-desc-pane h1 { 
+  font-size: 26px; 
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 16px; 
+}
+
+.difficulty-pill {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+.difficulty-pill.easy { background: rgba(22, 163, 74, 0.15); color: #00b8a3; }
+.difficulty-pill.medium { background: rgba(202, 138, 4, 0.15); color: #ffc01e; }
+.difficulty-pill.hard { background: rgba(220, 38, 38, 0.15); color: #ff375f; }
+
+/* Markdown Content */
+.markdown-content { 
+  font-size: 15px; 
+  line-height: 1.7; 
+  color: #c9d1d9; 
+}
+.markdown-content p { margin-bottom: 16px; }
+.markdown-content strong { color: #ffffff; }
+
+.markdown-content pre { 
+  background: #161b22; 
+  border: 1px solid #30363d;
+  padding: 16px; 
+  border-radius: 8px; 
+  overflow-x: auto; 
+}
+.markdown-content code { 
+  font-family: 'Fira Code', monospace; 
+  background: #21262d; 
+  color: #e6edf3;
+  padding: 2px 6px; 
+  border-radius: 4px; 
+  font-size: 14px;
+}
+
+/* Test Cases */
+.test-cases-section h3 { 
+  margin-top: 36px; 
+  margin-bottom: 16px; 
+  font-size: 16px; 
+  color: #ffffff;
+}
+
+.example-box { 
+  background: #161b22; 
+  border: 1px solid #30363d;
+  padding: 16px; 
+  border-radius: 8px; 
+  margin-bottom: 16px; 
+  font-family: 'Fira Code', monospace; 
+  font-size: 14px; 
+  color: #c9d1d9;
+  line-height: 1.6;
+}
+.example-box strong { color: #8b949e; }
+
+/* 👇 RIGHT PANE (Editor) */
+.problem-editor-pane { 
+  width: 55%; 
+  display: flex; 
+  flex-direction: column; 
+  background-color: #0d1117;
+}
+
+.editor-toolbar {
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  padding: 12px 20px; 
+  background: #161b22; 
+  border-bottom: 1px solid #30363d;
+}
+
+.lang-select { 
+  background: #21262d; 
+  border: 1px solid #30363d; 
+  color: #ffffff; 
+  padding: 6px 12px; 
+  border-radius: 6px; 
+  outline: none; 
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.submit-btn {
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  background: #238636; 
+  color: white;
+  border: none; 
+  padding: 8px 16px; 
+  border-radius: 6px; 
+  font-weight: 600; 
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.2s;
+}
+.submit-btn:hover:not(:disabled) { background: #2ea043; }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.editor-wrapper { flex: 1; overflow: hidden; }
+
+/* 👇 Bottom Console (Results) */
+.result-console {
+  height: 250px; 
+  background: #161b22; 
+  border-top: 1px solid #30363d;
+  padding: 20px; 
+  overflow-y: auto; 
+  font-family: 'Fira Code', monospace; 
+  font-size: 14px;
+}
+
+.placeholder {
+  color: #8b949e;
+  font-style: italic;
+}
+
+.loading-text {
+  color: #58a6ff;
+  font-weight: 600;
+}
+
+.result-summary h3 { 
+  margin-top: 0; 
+  font-size: 18px;
+}
+.result-summary.accepted h3 { color: #00b8a3; }
+.result-summary.wrong h3 { color: #ff375f; }
+
+.result-summary p {
+  color: #c9d1d9;
+  margin: 8px 0;
+}
+
+.test-results-list { 
+  margin-top: 16px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 12px;
+}
+
+.test-result-item { 
+  padding: 12px; 
+  border-radius: 6px; 
+  background: #0d1117; 
+  color: #c9d1d9;
+}
+
+.test-result-item.fail { border-left: 4px solid #ff375f; }
+.test-result-item.pass { border-left: 4px solid #00b8a3; }
+
+.test-result-item strong {
+  color: #ffffff;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.fail-details { 
+  margin-top: 8px; 
+  color: #8b949e; 
+  font-size: 13px; 
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fail-details div {
+  background: #161b22;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.error-msg { 
+  color: #ff375f; 
+  margin-top: 8px; 
+  padding: 8px;
+  background: rgba(255, 55, 95, 0.1);
+  border-radius: 4px;
+}
+
+/* 👇 Custom Scrollbars */
+.problem-desc-pane::-webkit-scrollbar,
+.result-console::-webkit-scrollbar {
+  width: 8px;
+}
+
+.problem-desc-pane::-webkit-scrollbar-track,
+.result-console::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.problem-desc-pane::-webkit-scrollbar-thumb,
+.result-console::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+
+.problem-desc-pane::-webkit-scrollbar-thumb:hover,
+.result-console::-webkit-scrollbar-thumb:hover {
+  background: #8b949e;
+}
