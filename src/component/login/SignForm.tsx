@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate, Link} from 'react-router-dom';
-
 import { signupRequest } from '../../api/authApi';
 import { useAuth } from '../../hooks/useAuth';
-import { validateEmail, validateName, validatePassword, validateConfirmPassword } from '../../validation/validations';
+import { validateEmail, validateName, validatePassword, validateConfirmPassword } from '../../constants/validations';
 import { PasswordInput } from './PasswordInput';
 import { OAuthbuttons } from './OAuthbuttons';
 import type { FieldErrors } from '../../types/auth';

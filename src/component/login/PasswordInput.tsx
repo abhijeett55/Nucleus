@@ -1,6 +1,6 @@
 import type { PasswordInputProps } from '../../types/auth';
 import { useId, useState } from 'react';
-import { passwordStrength } from '../../validation/validations';
+import { passwordStrength } from '../../constants/validations';
 
 const STRENGTH_LABELS = ['very weak','weak','fair','good','strong'];
 

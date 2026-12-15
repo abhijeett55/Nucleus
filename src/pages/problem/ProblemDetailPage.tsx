@@ -5,8 +5,8 @@ import remarkGfm from 'remark-gfm';
 import { ChevronLeft, Send } from 'lucide-react';
 import { ProblemService } from '../../api/problemApi';
 import type { ProblemDetailDto, SubmissionResultDto } from '../../types/problem';
-import { SUPPORTED_LANGUAGES } from '../../language/language';
-import { CodeEditor } from '../../component/playground/CodeEditor'; // Ensure this path is correct for your structure
+import { SUPPORTED_LANGUAGES } from '../../constants/language';
+import { CodeEditor } from '../../component/playground/CodeEditor';
 import './ProblemDetailPage.css';
 
 export function ProblemDetailPage() {
@@ -28,7 +28,6 @@ export function ProblemDetailPage() {
       console.log("6. 🔥 Fetching problem for slug:", slug);
       try {
         const data = await ProblemService.getProblemBySlug(slug);
-        console.log("7. PROBLEM DATA RECEIVED:", data);
         setProblem(data);
       } catch (error) {
         console.error('Failed to load problem', error);
@@ -43,18 +42,15 @@ export function ProblemDetailPage() {
   useEffect(() => {
     if (problem) {
       try {
-        // Parse the JSON string from the database (e.g. {"java": "class Solution..."})
         const parsedStarterCode = problem.starterCode 
           ? JSON.parse(problem.starterCode) 
           : {};
-        console.log("8. PARSED STARTER CODE:", parsedStarterCode);
         const languageCode = parsedStarterCode[language.id];
-        console.log(`9. CODE FOR ${language.id}:`, languageCode);
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setCode(languageCode || language.templateCode);
       } catch (error) {
         console.error("Failed to parse starter code JSON", error);
-        setCode(language.templateCode); // Fallback
+        setCode(language.templateCode);
       }
     }
   }, [language, problem]);

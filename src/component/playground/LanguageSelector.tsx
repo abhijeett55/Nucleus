@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { Search, X, Check, Code2, Sparkles, ChevronDown } from 'lucide-react';
 import type { LanguageConfig, LanguageCategory } from '../../types/playground';
-import { SUPPORTED_LANGUAGES, CATEGORY_LABELS } from '../../language/language';
+import { SUPPORTED_LANGUAGES, CATEGORY_LABELS } from '../../constants/language';
 import './LanguageSelector.css';
 
 export interface LanguageSelectorProps {

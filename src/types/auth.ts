@@ -51,6 +51,7 @@ export interface AuthContextValue {
 
 }
 
+//Interface FeildErrors
 export interface FieldErrors {
     name?: string;
     email?: string;

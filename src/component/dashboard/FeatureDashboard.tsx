@@ -1,10 +1,5 @@
+import type { Feature } from '../../types/feature';
 import "./FeatureDashboard.css";
-
-type Feature = {
-  title: string;
-  description: string;
-  icon: "gear" | "lock" | "server" | "cloud" | "refresh" | "clock";
-};
 
 const features: Feature[] = [
   {

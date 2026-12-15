@@ -1,10 +1,10 @@
 import { Header } from '../../component/dashboard/HeaderDashboard';
-import { Centre } from '../../component/dashboard/CentreDashboard';
+import { Centre } from '../../component/dashboard/Centre';
 import { Footer } from '../../component/dashboard/FooterDashboard';
 import { Feature } from '../../component/dashboard/FeatureDashboard';
 import { Templates } from '../../component/dashboard/TemplateDashboard';
-import { Testimonials } from '../../component/dashboard/TestimonialsDashboard';
-import { Testimonials1 } from '../../component/dashboard/Testimonials1Dashboard';
+import { Testimonials1 } from '../../component/dashboard/Testimonials1';
+import { Testimonials2 } from '../../component/dashboard/Testimonials2';
 import { CompanyCarousel } from '../../component/dashboard/CompanyCarouselDashboard';
 import './DashboardPage.css';
 
@@ -17,8 +17,8 @@ export function DashboardPage() {
               <CompanyCarousel />
               <Feature />
               <Templates />
-              <Testimonials />
               <Testimonials1 />
+              <Testimonials2 />
               <Footer />
             </>
         );

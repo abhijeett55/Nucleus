@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-
 import { useAuth } from '../../hooks/useAuth';
-import { validateEmail } from '../../validation/validations';
+import { validateEmail } from '../../constants/validations';
 import { PasswordInput } from './PasswordInput';
 import { OAuthbuttons } from './OAuthbuttons';
 import { loginRequest } from '../../api/authApi';
@@ -49,7 +48,7 @@ export function LoginForm() {
   return (
     <div className="auth-card">
       <h1>Log in</h1>
-      <p className="auth-subtitle">Welcome back.. !!!</p>
+      <p className="auth-subtitle">Welcome back!!!</p>
  
       <OAuthbuttons />
       <div className="divider"><span>or</span></div>

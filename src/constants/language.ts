@@ -100,7 +100,6 @@ public class Main {
 }
 `
   },
-  // 👇 NEW JAVA VERSIONS ADDED HERE 👇
   {
     id: 'java8',
     name: 'Java 8',
@@ -256,7 +255,6 @@ public class Main {
 }
 `
   },
-  // 👆 END OF NEW JAVA VERSIONS 👆
   {
     id: 'c',
     name: 'C',

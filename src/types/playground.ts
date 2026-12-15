@@ -85,6 +85,8 @@ export interface BatchExecutionResponse {
 }
 
 export type KeybindingMode = 'standard' | 'vim' | 'emacs';
+
+
 export type EditorTheme = 'vs-dark' | 'light' | 'hc-black' | 'nucleus-dark';
 
 export interface EditorSettings {

@@ -2,8 +2,11 @@ import axios, { AxiosError } from 'axios';
 import type {
   CreateFromTemplateParams,
   CreateFromTemplateResponse,
-  ProjectDto,
 } from '../types/template';
+
+import type {
+  ProjectDto,
+} from '../types/project';
 
 const PROJECT_API_BASE_URL = import.meta.env.VITE_PROJECT_API_BASE_URL as string;
 

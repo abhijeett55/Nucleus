@@ -13,7 +13,7 @@ export function Upgrade() {
   const plans = getPlansForMode(mode);
 
   const workspaceName = user?.name ?? 'your workspace';
-  const currentPlanName = 'Build'; // wire this to real subscription state once available
+  const currentPlanName = 'Build';
 
   function handleSelectPlan(planId: PlanId) {
     if (planId === 'build') {
@@ -25,7 +25,6 @@ export function Upgrade() {
       window.location.href = 'mailto:sales@example.com?subject=Enterprise%20plan%20inquiry';
       return;
     }
-    // Route into whatever payment/checkout step 2 of 3 actually is.
     navigate(`/upgrade/checkout?plan=${planId}`);
   }
 

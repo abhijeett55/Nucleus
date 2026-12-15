@@ -1,9 +1,7 @@
-import type { ProjectDto } from '../../types/template';
+import type { CentreEditorProps } from '../../types/project';
 import './CentreEditor.css';
 
-interface CentreEditorProps {
-  project: ProjectDto;
-}
+
 
 export function Centre({ project }: CentreEditorProps) {
   return (

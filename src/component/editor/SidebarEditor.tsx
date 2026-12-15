@@ -14,20 +14,10 @@ import {
   VscEllipsis,
   VscGitMerge,
 } from 'react-icons/vsc';
-import type { ProjectDto } from '../../types/template';
+import type { SidebarEditorProps } from '../../types/project';
+import type { ActivityView, ExplorerSection } from '../../types/editor';
 import './SidebarEditor.css';
 
-
-type ActivityView = 'explorer' | 'search' | 'debug' | 'source-control' | 'run' | 'extensions';
-
-interface SidebarEditorProps {
-  project: ProjectDto;
-}
-
-interface ExplorerSection {
-  id: string;
-  label: string;
-}
 
 const EXPLORER_SECTIONS: ExplorerSection[] = [
   { id: 'devbox-info', label: 'Devbox Info' },

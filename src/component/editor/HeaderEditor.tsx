@@ -1,10 +1,6 @@
 import { VscChevronRight, VscChevronDown, VscLock } from 'react-icons/vsc';
-import type { ProjectDto } from '../../types/template';
+import type { HeaderEditorProps } from '../../types/project';
 import './HeaderEditor.css';
-
-interface HeaderEditorProps {
-  project: ProjectDto;
-}
 
 export function Header({ project }: HeaderEditorProps) {
   

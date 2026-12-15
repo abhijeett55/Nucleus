@@ -14,14 +14,11 @@ export function ProblemListPage() {
 
   useEffect(() => {
     const fetchData = async () => {
-      console.log("🔥 Fetching problems and topics...");
       try {
         const [topicsData, problemsData] = await Promise.all([
           ProblemService.getTopics(),
           ProblemService.getAllProblems(),
         ]);
-        console.log("4. TOPICS RECEIVED:", topicsData);
-        console.log("5. PROBLEMS RECEIVED:", problemsData);
         setTopics(Array.isArray(topicsData) ? topicsData : []);
         setProblems(Array.isArray(problemsData) ? problemsData : []);
       } catch (error) {

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import axios from 'axios';
-import './HeaderDashboard.css';
 import { ResourcesDropdown } from './ResourcesDropdown';
 import { UseCasesDropdown } from './UseCasesDropdown';
 import { PricingDropdown } from './PricingDropdown';
@@ -9,8 +8,9 @@ import { SDKDropdown } from './SDKDropdown';
 import { FeaturesDropdown } from './FeaturesDropdown';
 import { DocsDropdown } from './DocsDropdown';
 import logo from '@/assets/logo.png';
+import './HeaderDashboard.css';
 
-type BellState = 'idle' | 'loading' | 'subscribed' | 'error';
+export type BellState = 'idle' | 'loading' | 'subscribed' | 'error';
 
 export function Header() {
   const [bellState, setBellState] = useState<BellState>('idle');

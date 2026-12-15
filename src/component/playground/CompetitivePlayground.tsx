@@ -7,7 +7,7 @@ import type {
   TestCaseResult, 
   EditorSettings 
 } from '../../types/playground';
-import { SUPPORTED_LANGUAGES } from '../../language/language';
+import { SUPPORTED_LANGUAGES } from '../../constants/language';
 import { ExecutionService } from '../../api/executionApi';
 import { PlaygroundHeader } from './PlaygroundHeader';
 import { CodeEditor } from './CodeEditor';
@@ -50,7 +50,7 @@ export function CompetitivePlayground() {
 
   const currentCode = codeMap[selectedLanguage?.id] || selectedLanguage?.templateCode || '';
   
-  // 👇 Determine if dark mode is active based on settings
+  // dark mode is active based on settings
   const isDarkMode = settings.theme === 'nucleus-dark' || settings.theme === 'vs-dark' || settings.theme === 'hc-black';
 
   const handleCodeChange = (newCode: string) => {

@@ -11,8 +11,9 @@ import {
   VscLayout,
 } from 'react-icons/vsc';
 import './BottomEditor.css';
+import type { BottomTab } from '../../types/project';
 
-type BottomTab = 'problems' | 'output' | 'debug-console' | 'terminal' | 'ports';
+
 
 export function Bottom() {
   const [bottomTab, setBottomTab] = useState<BottomTab>('problems');

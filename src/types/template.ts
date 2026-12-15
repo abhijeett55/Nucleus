@@ -44,15 +44,3 @@ export interface CreateFromTemplateResponse {
   id: string;
 }
 
-export interface ProjectDto {
-  id: string;
-  templateId: string;
-  name: string;
-  visibility: 'private' | 'public';
-  folder: string;
-  runtime: 'sandbox' | 'devbox';
-  vmSpec: string;
-  openIn: string;
-  ownerId: string;
-  createdAt: string;
-}

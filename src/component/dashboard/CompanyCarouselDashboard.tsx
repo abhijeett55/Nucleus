@@ -1,6 +1,7 @@
 import "./CompanyCarouselDashboard.css";
+import type { Company } from '../../types/company';
 
-const companies = [
+const companies: Company[] = [
   {
     name: "Intuit",
     logo: "https://cdn.simpleicons.org/intuit",
@@ -40,7 +41,7 @@ export function CompanyCarousel() {
     <div className="company-carousel">
       <div className="company-carousel-track">
         {[...companies, ...companies].map((company, index) => (
-          <div className="company-logo" key={index}>
+          <div className="company-logo" key={`${company.name}-${index}`}>
             <img src={company.logo} alt={company.name} />
             <span>{company.name}</span>
           </div>

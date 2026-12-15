@@ -6,8 +6,7 @@ import { Sidebar } from '../../component/editor/SidebarEditor';
 import { Centre } from '../../component/editor/CentreEditor';
 import { Bottom} from '../../component/editor/BottomEditor';
 import { getProjectById } from '../../api/projectApi';
-import type { ProjectDto } from '../../types/template';
-import './EditorPage.css';
+import type { ProjectDto } from '../../types/project';
 
 export function EditorPage() {
   const { projectId } = useParams<{ projectId: string }>();
