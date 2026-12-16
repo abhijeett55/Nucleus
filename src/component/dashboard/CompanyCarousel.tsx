@@ -1,4 +1,4 @@
-import "./CompanyCarouselDashboard.css";
+import './Dashboard.css';
 import type { Company } from '../../types/company';
 
 const companies: Company[] = [

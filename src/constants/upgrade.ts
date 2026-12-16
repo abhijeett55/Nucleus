@@ -1,4 +1,4 @@
-import type { Plan, PlanFeatureSection, ToggleMode } from '../../types/plans';
+import type { Plan, PlanFeatureSection, ToggleMode } from '../types/plans';
 
 export function getPlansForMode(mode: ToggleMode): Plan[] {
   if (mode === 'editor') {

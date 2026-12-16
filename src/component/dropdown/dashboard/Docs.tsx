@@ -1,48 +1,59 @@
 import { useState, useRef } from 'react';
-import type { DropdownItem } from '../../types/dropdown';
-import './DropdownDashboard.css';
-
+import type { DropdownItem } from '../../../types/dropdown';
+import './Dropdown.css';
 
 const ITEMS: DropdownItem[] = [
   {
-    id: 'templates',
-    title: 'Templates',
-    description: 'Find inspiration for your next project.',
-    href: '/templates',
+    id: 'getting-started',
+    title: 'Getting Started',
+    description: 'Set up your first project in minutes.',
+    href: '/docs/getting-started',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M9 6l-4 6 4 6" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M15 6l4 6-4 6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M12 4L2 9l10 5 10-5-10-5z" strokeLinejoin="round" />
+        <path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
   {
-    id: 'blog',
-    title: 'Blog',
-    description: 'Read news and insights from our team.',
-    href: '/blog',
+    id: 'api-reference',
+    title: 'API Reference',
+    description: 'Every endpoint, parameter, and response shape.',
+    href: '/docs/api',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <rect x="4" y="4" width="16" height="16" rx="2" />
-        <path d="M8 9h8M8 13h8M8 17h5" strokeLinecap="round" />
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M9 9l-3 3 3 3M15 9l3 3-3 3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
   {
-    id: 'community',
-    title: 'Community',
-    description: 'Engage with other community members.',
-    href: '/community',
+    id: 'guides',
+    title: 'Guides',
+    description: 'Step-by-step walkthroughs for common tasks.',
+    href: '/docs/guides',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <circle cx="9" cy="10" r="3" />
-        <circle cx="16" cy="10" r="3" />
-        <path d="M4 19c0-2.8 2.2-5 5-5s5 2.2 5 5M11 19c0-2.8 2.2-5 5-5s5 2.2 5 5" strokeLinecap="round" />
+        <path d="M6 4h9l3 3v13H6V4z" strokeLinejoin="round" />
+        <path d="M15 4v3h3" strokeLinejoin="round" />
+        <path d="M9 11h6M9 15h6" strokeLinecap="round" />
       </svg>
     ),
   },
   {
-    id: 'changelog',
+    id: 'cli',
+    title: 'CLI Reference',
+    description: 'Commands and flags for the command line tool.',
+    href: '/docs/cli',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <path d="M4 5l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M13 17h7" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    id: 'changelog-docs',
     title: 'Changelog',
     description: 'Check out our latest features and fixes.',
     href: '/changelog',
@@ -58,7 +69,9 @@ const ITEMS: DropdownItem[] = [
   },
 ];
 
-export function ResourcesDropdown() {
+
+
+export function DocsDropdown() {
   const [isOpen, setIsOpen] = useState(false);
   const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -74,9 +87,8 @@ export function ResourcesDropdown() {
   return (
     <div className="dropdown-nav-item" onMouseEnter={handleEnter} onMouseLeave={handleLeave}>
       <button className="dropdown-trigger" aria-expanded={isOpen}>
-        Resources
+        Docs
       </button>
-
       {isOpen && (
         <div className="dropdown-panel" role="menu">
           {ITEMS.map((item) => (

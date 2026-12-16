@@ -1,4 +1,4 @@
-import "./Testimonials1Dashboard.css";
+import "./Dashboard.css";
 import type { Testimonial, TestimonialsProps } from '../../types/testimonial';
 
 const testimonials: Testimonial[] = [
@@ -40,29 +40,6 @@ const testimonials: Testimonial[] = [
   },
 ];
 
-// export function Testimonials1() {
-//   return (
-//     <section className="testimonials">
-//       <div className="testimonials-track">
-//         {[...testimonials, ...testimonials].map((testimonial, index) => (
-//           <article
-//             className="testimonial-card"
-//             key={`${testimonial.name}-${index}`}
-//           >
-//             <p className="testimonial-quote">{testimonial.quote}</p>
-
-//             <div className="testimonial-author">
-//               <div>
-//                 <div className="testimonial-name">{testimonial.name}</div>
-//                 <div className="testimonial-role">{testimonial.role}</div>
-//               </div>
-//             </div>
-//           </article>
-//         ))}
-//       </div>
-//     </section>
-//   );
-// }
 
 export function Testimonials1({ items = testimonials }: TestimonialsProps) {
   const list = [...items, ...items];

@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
-import './DropdownDashboard.css';
-import type { DropdownItem } from '../../types/dropdown';
+import type { DropdownItem } from '../../../types/dropdown';
+import './Dropdown.css';
 
 const ITEMS: DropdownItem[] = [
   {

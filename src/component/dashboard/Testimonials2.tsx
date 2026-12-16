@@ -1,4 +1,4 @@
-import "./TestimonialsDashboard.css";
+import "./Dashboard.css";
 import type { Testimonial, TestimonialsProps } from '../../types/testimonial';
 
 const testimonials: Testimonial[] = [

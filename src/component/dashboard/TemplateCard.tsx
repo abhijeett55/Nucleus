@@ -1,5 +1,5 @@
 import type { TemplateCardProps } from '../../types/template';
-import './TemplateCard.css';
+import './Dashboard.css';
 
 export function TemplateCard({
   id,

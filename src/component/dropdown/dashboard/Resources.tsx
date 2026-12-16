@@ -1,73 +1,64 @@
 import { useState, useRef } from 'react';
-import type { DropdownItem } from '../../types/dropdown';
-import './DropdownDashboard.css';
+import type { DropdownItem } from '../../../types/dropdown';
+import './Dropdown.css';
 
 
 const ITEMS: DropdownItem[] = [
   {
-    id: 'sdk',
-    title: 'CodeSandbox SDK',
-    description: 'Programmatically spin up dev environments.',
-    href: '/sdk',
+    id: 'templates',
+    title: 'Templates',
+    description: 'Find inspiration for your next project.',
+    href: '/templates',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" strokeLinejoin="round" />
-        <path d="M12 3v9M12 12l8-4.5M12 12l-8-4.5" strokeLinejoin="round" />
+        <path d="M9 6l-4 6 4 6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M15 6l4 6-4 6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
   {
-    id: 'sandpack',
-    title: 'Sandpack',
-    description: 'Live coding in the browser.',
-    href: '/sandpack',
+    id: 'blog',
+    title: 'Blog',
+    description: 'Read news and insights from our team.',
+    href: '/blog',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M7 4l12 8-12 8V4z" strokeLinejoin="round" />
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <path d="M8 9h8M8 13h8M8 17h5" strokeLinecap="round" />
       </svg>
     ),
   },
   {
-    id: 'storybook',
-    title: 'Storybook Integration',
-    description: 'Give a code playground to every story.',
-    href: '/storybook',
+    id: 'community',
+    title: 'Community',
+    description: 'Engage with other community members.',
+    href: '/community',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M7 4h7l3 3v13H7V4z" strokeLinejoin="round" />
-        <path d="M14 4v3h3" strokeLinejoin="round" />
+        <circle cx="9" cy="10" r="3" />
+        <circle cx="16" cy="10" r="3" />
+        <path d="M4 19c0-2.8 2.2-5 5-5s5 2.2 5 5M11 19c0-2.8 2.2-5 5-5s5 2.2 5 5" strokeLinecap="round" />
       </svg>
     ),
   },
   {
-    id: 'code-in-sandboxes',
-    title: 'Code in Sandboxes',
-    description: 'Prototype your ideas in record time.',
-    href: '/code-in-sandboxes',
+    id: 'changelog',
+    title: 'Changelog',
+    description: 'Check out our latest features and fixes.',
+    href: '/changelog',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="M9 9l-3 3 3 3M15 9l3 3-3 3" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    id: 'learn-experiment',
-    title: 'Learn & Experiment',
-    description: 'Try frameworks and experiment new tools.',
-    href: '/learn',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M12 4L2 9l10 5 10-5-10-5z" strokeLinejoin="round" />
-        <path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path
+          d="M12 3l2 2 2.8-.5.8 2.7 2.7.8-.5 2.8 2 2-2 2 .5 2.8-2.7.8-.8 2.7-2.8-.5-2 2-2-2-2.8.5-.8-2.7-2.7-.8.5-2.8-2-2 2-2-.5-2.8 2.7-.8.8-2.7 2.8.5z"
+          strokeLinejoin="round"
+        />
+        <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
 ];
 
-
-
-export function UseCasesDropdown() {
+export function ResourcesDropdown() {
   const [isOpen, setIsOpen] = useState(false);
   const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -83,7 +74,7 @@ export function UseCasesDropdown() {
   return (
     <div className="dropdown-nav-item" onMouseEnter={handleEnter} onMouseLeave={handleLeave}>
       <button className="dropdown-trigger" aria-expanded={isOpen}>
-        Use Cases
+        Resources
       </button>
 
       {isOpen && (

@@ -1,9 +1,9 @@
 import { useState, Fragment } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
-import { getPlansForMode, PLAN_FEATURE_SECTIONS } from '../../types/plansdata';
+import { getPlansForMode, PLAN_FEATURE_SECTIONS } from '../../constants/upgrade';
 import type { ToggleMode, PlanId } from '../../types/plans';
-import './UpgradeDashboard.css';
+import './Dashboard.css';
 
 export function Upgrade() {
   const navigate = useNavigate();

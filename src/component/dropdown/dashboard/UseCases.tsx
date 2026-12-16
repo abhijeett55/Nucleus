@@ -1,81 +1,73 @@
 import { useState, useRef } from 'react';
-import type { DropdownItem } from '../../types/dropdown';
-import './DropdownDashboard.css';
+import type { DropdownItem } from '../../../types/dropdown';
+import './Dropdown.css';
+
 
 const ITEMS: DropdownItem[] = [
   {
-    id: 'docs',
-    title: 'Documentation',
-    description: 'Guides and references to get you unblocked.',
-    href: '/docs',
+    id: 'sdk',
+    title: 'CodeSandbox SDK',
+    description: 'Programmatically spin up dev environments.',
+    href: '/sdk',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M6 4h9l3 3v13H6V4z" strokeLinejoin="round" />
-        <path d="M15 4v3h3" strokeLinejoin="round" />
-        <path d="M9 11h6M9 15h6" strokeLinecap="round" />
+        <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" strokeLinejoin="round" />
+        <path d="M12 3v9M12 12l8-4.5M12 12l-8-4.5" strokeLinejoin="round" />
       </svg>
     ),
   },
   {
-    id: 'help-center',
-    title: 'Help Center',
-    description: 'Answers to common questions and issues.',
-    href: '/help',
+    id: 'sandpack',
+    title: 'Sandpack',
+    description: 'Live coding in the browser.',
+    href: '/sandpack',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <circle cx="12" cy="12" r="9" />
-        <path
-          d="M9.5 9.5a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.7"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="12" cy="17" r="0.6" fill="currentColor" stroke="none" />
+        <path d="M7 4l12 8-12 8V4z" strokeLinejoin="round" />
       </svg>
     ),
   },
   {
-    id: 'contact',
-    title: 'Contact Support',
-    description: 'Reach our team for account or billing help.',
-    href: '/contact',
+    id: 'storybook',
+    title: 'Storybook Integration',
+    description: 'Give a code playground to every story.',
+    href: '/storybook',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M4 5h16v11H8l-4 4V5z" strokeLinejoin="round" />
-        <path d="M8 9h8M8 12h5" strokeLinecap="round" />
+        <path d="M7 4h7l3 3v13H7V4z" strokeLinejoin="round" />
+        <path d="M14 4v3h3" strokeLinejoin="round" />
       </svg>
     ),
   },
   {
-    id: 'status',
-    title: 'System Status',
-    description: 'Live uptime and incident history.',
-    href: '/status',
+    id: 'code-in-sandboxes',
+    title: 'Code in Sandboxes',
+    description: 'Prototype your ideas in record time.',
+    href: '/code-in-sandboxes',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M4 17l4-6 4 3 4-8 4 5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M4 20h16" strokeLinecap="round" />
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M9 9l-3 3 3 3M15 9l3 3-3 3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
   {
-    id: 'community-support',
-    title: 'Community',
-    description: 'Ask other developers and share solutions.',
-    href: '/community',
+    id: 'learn-experiment',
+    title: 'Learn & Experiment',
+    description: 'Try frameworks and experiment new tools.',
+    href: '/learn',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <circle cx="9" cy="10" r="3" />
-        <circle cx="16" cy="10" r="3" />
-        <path
-          d="M4 19c0-2.8 2.2-5 5-5s5 2.2 5 5M11 19c0-2.8 2.2-5 5-5s5 2.2 5 5"
-          strokeLinecap="round"
-        />
+        <path d="M12 4L2 9l10 5 10-5-10-5z" strokeLinejoin="round" />
+        <path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
 ];
 
-export function SupportDropdown() {
+
+
+export function UseCasesDropdown() {
   const [isOpen, setIsOpen] = useState(false);
   const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -91,8 +83,9 @@ export function SupportDropdown() {
   return (
     <div className="dropdown-nav-item" onMouseEnter={handleEnter} onMouseLeave={handleLeave}>
       <button className="dropdown-trigger" aria-expanded={isOpen}>
-        Support
+        Use Cases
       </button>
+
       {isOpen && (
         <div className="dropdown-panel" role="menu">
           {ITEMS.map((item) => (

@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import axios from 'axios';
-import { ResourcesDropdown } from './ResourcesDropdown';
-import { UseCasesDropdown } from './UseCasesDropdown';
-import { PricingDropdown } from './PricingDropdown';
-import { SupportDropdown } from './SupportDropdown';
-import { SDKDropdown } from './SDKDropdown';
-import { FeaturesDropdown } from './FeaturesDropdown';
-import { DocsDropdown } from './DocsDropdown';
+import { ResourcesDropdown } from '../dropdown/dashboard/Resources';
+import { UseCasesDropdown } from '../dropdown/dashboard/UseCases';
+import { PricingDropdown } from '../dropdown/dashboard/Pricing';
+import { SupportDropdown } from '../dropdown/dashboard/Support';
+import { SDKDropdown } from '../dropdown/dashboard/SDKs';
+import { FeaturesDropdown } from '../dropdown/dashboard/Features';
+import { DocsDropdown } from '../dropdown/dashboard/Docs';
 import logo from '@/assets/logo.png';
-import './HeaderDashboard.css';
+import './Dashboard.css';
 
 export type BellState = 'idle' | 'loading' | 'subscribed' | 'error';
 

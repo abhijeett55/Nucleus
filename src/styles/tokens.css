@@ -1,0 +1,155 @@
+:root {
+  /* ---------- Font ---------- */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ---------- Font sizes ---------- */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.85rem;
+  --fs-base: 0.95rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.5rem;
+  --fs-xl: 1.8rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 2.5rem;
+
+  /* ---------- Line heights & tracking ---------- */
+  --lh-tight: 1.2;
+  --lh-snug: 1.4;
+  --lh-normal: 1.6;
+  --ls-tight: -0.02em;
+  --ls-normal: 0;
+  --ls-wide: 0.04em;
+
+  /* ---------- Surfaces ---------- */
+  --surface-0: #0f1115;      /* page bg  ← matches app.css body + --auth-bg */
+  --surface-1: #171a21;      /* card bg */
+  --surface-2: #0d0f14;      /* input / code bg */
+  --surface-3: #1e222b;      /* raised / hovered surface */
+  --surface-hover: rgba(255, 255, 255, 0.04);
+  --surface-overlay: rgba(15, 17, 21, 0.72);
+  --surface-header: #0f0f0f; /* dashboard header */
+
+  /* ---------- Borders ---------- */
+  --border-color: #2a2e38;
+  --border-subtle: rgba(42, 46, 56, 0.6);
+  --border-strong: #3a4050;
+  --border-focus: var(--accent);
+
+  /* ---------- Text ---------- */
+  --text-primary: #e8eaee;
+  --text-secondary: #b8bfca;
+  --text-muted: #9aa1ad;
+  --text-disabled: #5c6370;
+  --text-inverse: #ffffff;
+
+  /* ---------- Accent ---------- */
+  --accent: #4f6bd6;         /* darkened for AA on white text */
+  --accent-hover: #4058bd;
+  --accent-active: #364aa3;
+  --accent-subtle: rgba(79, 107, 214, 0.12);
+  --accent-ring: rgba(79, 107, 214, 0.25);
+
+  /* ---------- Status ---------- */
+  --error: #ff6b6b;
+  --error-bg: rgba(255, 107, 107, 0.1);
+  --error-border: rgba(255, 107, 107, 0.3);
+  --success: #6bd88a;
+  --success-bg: rgba(107, 216, 138, 0.1);
+  --success-border: rgba(107, 216, 138, 0.3);
+  --warning: #ffb86b;
+  --warning-bg: rgba(255, 184, 107, 0.1);
+  --warning-border: rgba(255, 184, 107, 0.3);
+  --caution: #e3d94c;
+  --info: #6c8cff;
+  --info-bg: rgba(108, 140, 255, 0.1);
+  --info-border: rgba(108, 140, 255, 0.3);
+
+  /* ---------- Brand ---------- */
+  --github-bg: #24292f;
+  --github-bg-hover: #1b1f23;
+  --github-text: #ffffff;
+  --github-border: #24292f;
+  --google-bg: #ffffff;
+  --google-text: #444444;
+  --google-border: #dadce0;
+  --google-bg-hover: #f8f9fa;
+
+  /* ---------- Code / editor ---------- */
+  --code-bg: #0d0f14;
+  --code-text: #e8eaee;
+  --code-border: var(--border-color);
+  --code-comment: #6b7280;
+  --code-keyword: #c084fc;
+  --code-string: #86efac;
+  --code-number: #fbbf24;
+
+  /* ---------- Radii ---------- */
+  --radius-sm: 2px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---------- Layout ---------- */
+  --card-max: 400px;
+  --page-max: 1400px;
+  --content-max: 1200px;
+  --header-height: 64px;
+  --page-padding: var(--space-6);
+
+  /* ---------- Motion ---------- */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.4s ease;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---------- Shadows ---------- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 6px 18px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-focus: 0 0 0 3px var(--accent-ring);
+
+  /* ---------- Z-index ---------- */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-header: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+
+  /* ---------- Carousel / Testimonials ---------- */
+  --carousel-gap: var(--space-6);
+  --carousel-duration: 30s;
+  --testimonial-width: 360px;
+
+  /* ---------- Auth compatibility aliases ---------- */
+  --auth-bg: var(--surface-0);
+  --auth-card-bg: var(--surface-1);
+  --auth-border: var(--border-color);
+  --auth-text: var(--text-primary);
+  --auth-text-muted: var(--text-muted);
+  --auth-accent: var(--accent);
+  --auth-accent-hover: var(--accent-hover);
+  --auth-error: var(--error);
+  --auth-radius: var(--radius-lg);
+}

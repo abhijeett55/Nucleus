@@ -1,5 +1,5 @@
 import type { Feature } from '../../types/feature';
-import "./FeatureDashboard.css";
+import "./Dashboard.css";
 
 const features: Feature[] = [
   {

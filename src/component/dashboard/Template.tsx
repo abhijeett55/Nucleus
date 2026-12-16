@@ -1,4 +1,4 @@
-import "./TemplateDashboard.css";
+import "./Dashboard.css";
 
 export function Templates() {
   return (

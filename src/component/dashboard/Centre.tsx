@@ -1,4 +1,4 @@
-import './Centre.css';
+import './Dashboard.css';
 
 export function Centre() {
   return (

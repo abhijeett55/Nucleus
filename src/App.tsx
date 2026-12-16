@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './hooks/useAuth';
 import { LoginPage } from './pages/login/LoginPage';
 import { DashboardPage } from './pages/dashboard/DashboardPage';
-import { Upgrade } from './component/dashboard/UpgradeDashboard';
+import { Upgrade } from './component/dashboard/Upgrade';
 import { CompetitivePlayground } from './component/playground/CompetitivePlayground';
 import { HomePage } from './pages/home/HomePage';
 import { OverviewPage } from './pages/overview/OverviewPage';
@@ -13,44 +13,87 @@ import { ProblemListPage } from './pages/problem/ProblemListPage';
 import { ProblemDetailPage } from './pages/problem/ProblemDetailPage';
 import './index.css';
 
-
-
-function ProtectedRoute({ children }: {children: React.ReactNode}) {
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
     const { isAuthenticated } = useAuth();
-    console.log('ProtectedRoute: isAuthenticated =', isAuthenticated);
-    return isAuthenticated ? <> {children} </> : <Navigate to="/login" replace />
+    return isAuthenticated ? <>{children}</> : <Navigate to="/login" replace />;
 }
-
 
 function Home() {
-    
-    return(
-        <>
-        <HomePage />
-        </>
-        );
+    return <HomePage />;
 }
-
 
 export default function App() {
     return (
         <AuthProvider>
             <BrowserRouter>
                 <Routes>
-                    <Route path="/login" element= {<LoginPage />} />
-                    <Route path="/signup" element= {<SignPage />} />
-                    <Route path="/upgrade" element= {<Upgrade />} />
-                    <Route path="/overview" element= {<OverviewPage />} />
-                    <Route path="/editor/:projectId" element={<EditorPage />} />
-                    <Route path="/default" element= {<CompetitivePlayground />} />
-                    <Route path="/dashboard" element= {<DashboardPage />} />
+                    {/* Auth routes — must stay public */}
+                    <Route path="/login" element={<LoginPage />} />
+                    <Route path="/signup" element={<SignPage />} />
                     <Route path="/oauth-callback" element={<OAuthCallback />} />
-                    <Route path="/problems" element={<ProblemListPage />} />
-                    <Route path="/problems/:slug" element={<ProblemDetailPage />} />
-                    <Route path="/home" element= { <ProtectedRoute><Home /></ProtectedRoute>} />
+
+                    <Route path="/dashboard" element={<DashboardPage />} />
+
+                    <Route
+                        path="/upgrade"
+                        element={
+                            <ProtectedRoute>
+                                <Upgrade />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/overview"
+                        element={
+                            <ProtectedRoute>
+                                <OverviewPage />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/editor/:projectId"
+                        element={
+                            <ProtectedRoute>
+                                <EditorPage />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/default"
+                        element={
+                            <ProtectedRoute>
+                                <CompetitivePlayground />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/problems"
+                        element={
+                            <ProtectedRoute>
+                                <ProblemListPage />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/problems/:slug"
+                        element={
+                            <ProtectedRoute>
+                                <ProblemDetailPage />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/home"
+                        element={
+                            <ProtectedRoute>
+                                <Home />
+                            </ProtectedRoute>
+                        }
+                    />
+
                     <Route path="*" element={<Navigate to="/login" replace />} />
                 </Routes>
             </BrowserRouter>
         </AuthProvider>
-        );
+    );
 }

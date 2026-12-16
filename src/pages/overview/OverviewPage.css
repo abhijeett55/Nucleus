@@ -1,16 +1,16 @@
 .ov-page {
-  --ink: #14171d;
-  --surface: #1a1e26;
-  --line: #2a2f3a;
-  --text: #e7e9ee;
-  --text-muted: #8891a3;
-  --accepted: #4fd68c;
-  --pending: #e8a33d;
-  --wrong: #e8615f;
+  --ink: var(--surface-0, #0f1115);
+  --surface: var(--surface-1, #171a21);
+  --line: var(--border-color, #2a2e38);
+  --text: var(--text-primary, #e8eaee);
+  --text-muted: var(--text-muted, #9aa1ad);
+  --accepted: var(--success, #6bd88a);
+  --pending: var(--warning, #ffb86b);
+  --wrong: var(--error, #ff6b6b);
 
   background: var(--ink);
   color: var(--text);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans, 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
   line-height: 1.5;
 }
 
@@ -33,7 +33,7 @@
 .ov-panel-stats,
 .ov-case-index,
 .ov-tool-name {
-  font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+  font-family: var(--font-mono, 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace);
 }
 
 /* ---------- Hero ---------- */
@@ -79,7 +79,7 @@
 
 .ov-btn-primary {
   background: var(--accepted);
-  color: #0c1a12;
+  color: var(--surface-0, #0f1115);
 }
 
 .ov-btn-ghost {
@@ -157,17 +157,17 @@
 }
 
 .ov-verdict-accepted {
-  background: rgba(79, 214, 140, 0.14);
+  background: var(--success-bg, rgba(107, 216, 138, 0.14));
   color: var(--accepted);
 }
 
 .ov-verdict-pending {
-  background: rgba(232, 163, 61, 0.14);
+  background: var(--warning-bg, rgba(255, 184, 107, 0.14));
   color: var(--pending);
 }
 
 .ov-verdict-wrong {
-  background: rgba(232, 97, 95, 0.14);
+  background: var(--error-bg, rgba(255, 107, 107, 0.14));
   color: var(--wrong);
 }
 
@@ -180,7 +180,7 @@
   margin-top: 8px;
   font-size: 12px;
   color: var(--text-muted);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono, 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace);
   min-height: 16px;
 }
 
@@ -310,7 +310,7 @@
   margin-top: 16px;
   font-size: 13px;
   color: var(--text-muted);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono, 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace);
 }
 
 /* ---------- Footer ---------- */

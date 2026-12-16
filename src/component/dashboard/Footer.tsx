@@ -1,4 +1,4 @@
-import "./FooterDashboard.css";
+import "./Dashboard.css";
 import logo from '@/assets/logo.png';
 
 export function Footer() {

@@ -1,37 +1,13 @@
 import { useState, useRef } from 'react';
-import type { DropdownItem } from '../../types/dropdown';
-import './DropdownDashboard.css';
+import type { DropdownItem } from '../../../types/dropdown';
+import './Dropdown.css';
 
 const ITEMS: DropdownItem[] = [
   {
-    id: 'getting-started',
-    title: 'Getting Started',
-    description: 'Set up your first project in minutes.',
-    href: '/docs/getting-started',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M12 4L2 9l10 5 10-5-10-5z" strokeLinejoin="round" />
-        <path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    id: 'api-reference',
-    title: 'API Reference',
-    description: 'Every endpoint, parameter, and response shape.',
-    href: '/docs/api',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="M9 9l-3 3 3 3M15 9l3 3-3 3" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    id: 'guides',
-    title: 'Guides',
-    description: 'Step-by-step walkthroughs for common tasks.',
-    href: '/docs/guides',
+    id: 'docs',
+    title: 'Documentation',
+    description: 'Guides and references to get you unblocked.',
+    href: '/docs',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
         <path d="M6 4h9l3 3v13H6V4z" strokeLinejoin="round" />
@@ -41,37 +17,65 @@ const ITEMS: DropdownItem[] = [
     ),
   },
   {
-    id: 'cli',
-    title: 'CLI Reference',
-    description: 'Commands and flags for the command line tool.',
-    href: '/docs/cli',
+    id: 'help-center',
+    title: 'Help Center',
+    description: 'Answers to common questions and issues.',
+    href: '/help',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M4 5l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M13 17h7" strokeLinecap="round" />
+        <circle cx="12" cy="12" r="9" />
+        <path
+          d="M9.5 9.5a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="12" cy="17" r="0.6" fill="currentColor" stroke="none" />
       </svg>
     ),
   },
   {
-    id: 'changelog-docs',
-    title: 'Changelog',
-    description: 'Check out our latest features and fixes.',
-    href: '/changelog',
+    id: 'contact',
+    title: 'Contact Support',
+    description: 'Reach our team for account or billing help.',
+    href: '/contact',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <path d="M4 5h16v11H8l-4 4V5z" strokeLinejoin="round" />
+        <path d="M8 9h8M8 12h5" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    id: 'status',
+    title: 'System Status',
+    description: 'Live uptime and incident history.',
+    href: '/status',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <path d="M4 17l4-6 4 3 4-8 4 5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M4 20h16" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    id: 'community-support',
+    title: 'Community',
+    description: 'Ask other developers and share solutions.',
+    href: '/community',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+        <circle cx="9" cy="10" r="3" />
+        <circle cx="16" cy="10" r="3" />
         <path
-          d="M12 3l2 2 2.8-.5.8 2.7 2.7.8-.5 2.8 2 2-2 2 .5 2.8-2.7.8-.8 2.7-2.8-.5-2 2-2-2-2.8.5-.8-2.7-2.7-.8.5-2.8-2-2 2-2-.5-2.8 2.7-.8.8-2.7 2.8.5z"
-          strokeLinejoin="round"
+          d="M4 19c0-2.8 2.2-5 5-5s5 2.2 5 5M11 19c0-2.8 2.2-5 5-5s5 2.2 5 5"
+          strokeLinecap="round"
         />
-        <path d="M9 12l2 2 4-4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
 ];
 
-
-
-export function DocsDropdown() {
+export function SupportDropdown() {
   const [isOpen, setIsOpen] = useState(false);
   const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -87,7 +91,7 @@ export function DocsDropdown() {
   return (
     <div className="dropdown-nav-item" onMouseEnter={handleEnter} onMouseLeave={handleLeave}>
       <button className="dropdown-trigger" aria-expanded={isOpen}>
-        Docs
+        Support
       </button>
       {isOpen && (
         <div className="dropdown-panel" role="menu">
